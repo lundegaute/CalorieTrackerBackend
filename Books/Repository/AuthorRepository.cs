@@ -1,6 +1,7 @@
 ﻿
 using Books.DataContext;
 using Books.Models;
+using Microsoft.EntityFrameworkCore;
 
 namespace Books.Repository;
 
@@ -14,4 +15,9 @@ public class AuthorRepository(BooksDataContext context)
         return author;
     }
 
+    public async Task<List<Author>> GetAuthorsAsync()
+    {
+        var authors = await _context.Authors.ToListAsync();
+        return authors;
+    }
 }

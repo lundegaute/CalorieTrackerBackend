@@ -9,6 +9,7 @@ namespace Books.DTO;
 
 public class BookDTO
 {
+    public required int Id { get; set; }
     public required int UserId { get; set; }
     public required string Title { get; set; }
     public AuthorDTO? Author { get; set; }

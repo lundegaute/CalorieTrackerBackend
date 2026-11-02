@@ -11,6 +11,7 @@ public static class Mapper
     {
         return new BookDTO
         {
+            Id = book.Id,
             UserId = book.UserId,
             Title = book.Title,
             Author = new AuthorDTO
@@ -51,4 +52,29 @@ public static class Mapper
             EndedReading = req.EndedReading,
         };
     }
+
+
+    // Authors
+    public static AuthorDTO MapAuthorToAuthorDTO(this Author author)
+    {
+        return new AuthorDTO
+        {
+            AuthorId = author.Id,
+            FirstName = author.FirstName,
+            LastName = author.LastName,
+            Birth = author.Birth,
+            WebUrl = author.WebUrl,
+        };
+    }
+
+    // Genres
+    public static GenreDTO MapGenreToGenreDTO(this Genre genre)
+    {
+        return new GenreDTO
+        {
+            GenreId = genre.Id,
+            Name = genre.Name,
+        };
+    }
+
 }

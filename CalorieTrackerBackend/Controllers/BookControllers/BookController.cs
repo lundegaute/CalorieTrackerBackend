@@ -14,10 +14,14 @@ namespace CalorieTracker.Controllers.BookControllers;
 public class BookController : ControllerBase
 {
     private readonly BookService _bookService;
+    private readonly AuthorService _authorService;
+    private readonly GenreService _genreService;
 
-    public BookController(BookService bookService)
+    public BookController(BookService bookService, AuthorService authorService, GenreService genreService)
     {
         _bookService = bookService;
+        _authorService = authorService;
+        _genreService = genreService;
     }
 
 
@@ -70,6 +74,22 @@ public class BookController : ControllerBase
         return Ok(res);
     }
 
+
+
+    // Authors & Genres
+    [HttpGet("GetAuthors")]
+    public async Task<ActionResult<ApiResponse<List<AuthorDTO>>>> GetAuthors()
+    {
+        var res = await _authorService.GetAuthors();
+        return Ok(res);
+    }
+
+    [HttpGet("GetGenres")]
+    public async Task<ActionResult<ApiResponse<List<GenreDTO>>>> GetGenres()
+    {
+        var res = await _genreService.GetGenres();
+        return Ok(res);
+    }
 
 }
 

@@ -23,6 +23,9 @@ public static class ServiceExtensions
 #if HAS_BOOKS
         // Books Section
         services.AddScoped<BookService>();
+        services.AddScoped<AuthorService>();
+        services.AddScoped<GenreService>();
+
 #endif
 
         return services;

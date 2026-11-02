@@ -1,5 +1,6 @@
 ﻿using Books.DataContext;
 using Books.Models;
+using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -16,5 +17,11 @@ public class GenreRepository(BooksDataContext context)
     {
         var genre = await _context.Genres.FindAsync(genreID);
         return genre;
+    }
+
+    public async Task<List<Genre>> GetGenresAsync()
+    {
+        var genres = await _context.Genres.ToListAsync();
+        return genres;
     }
 }
