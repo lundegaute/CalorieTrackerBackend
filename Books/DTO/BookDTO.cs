@@ -12,8 +12,8 @@ public class BookDTO
     public required int Id { get; set; }
     public required int UserId { get; set; }
     public required string Title { get; set; }
-    public AuthorDTO? Author { get; set; }
-    public GenreDTO? Genre { get; set; }
+    public required AuthorDTO Author { get; set; }
+    public required GenreDTO Genre { get; set; }
     public string? Series { get; set; }
     public int Pages { get; set; }
     public DateOnly? StartedReading { get; set; }

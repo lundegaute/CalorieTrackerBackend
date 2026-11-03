@@ -17,6 +17,16 @@ public class BookRepository(BooksDataContext context)
             .FirstOrDefaultAsync(book => book.UserId == userID && book.Id == bookID);
     }
 
+     public async Task<List<Book>> GetBooksInSeries(int userID, string series)
+    {
+        var books = await _context.Books
+            .Where(b => b.UserId == userID)
+            .Where(b => b.Series == series)
+            .ToListAsync();
+
+        return books;
+    }
+
     public async Task<List<Book>> GetUsersBooksAsync(int userID)
     {
         var books = await _context.Books
@@ -41,7 +51,7 @@ public class BookRepository(BooksDataContext context)
         return changes == 1;
     }
 
-    public async Task<ApiResponse<string>> UpdateBookAsync(Book book, UpdateBookRequest req)
+    public async Task<ApiResponse<string>> UpdateBookAsync(Book book, List<Book> series, UpdateBookRequest req)
     {
         book.Title = req.Title ?? "";
         book.AuthorId = req.AuthorId;
@@ -50,6 +60,13 @@ public class BookRepository(BooksDataContext context)
         book.EndedReading = req.EndedReading;
         book.Series = req.Series ?? "";
         book.Pages = req.Pages ?? 0;
+        book.ReleaseYear = req.ReleaseYear;
+        book.Hex = req.Hex;
+
+        foreach(var b in series.Where(x => x.Id != book.Id))
+        {
+            b.Hex = req.Hex;
+        }
         _context.SaveChanges();
 
         if (_context.ChangeTracker.HasChanges())

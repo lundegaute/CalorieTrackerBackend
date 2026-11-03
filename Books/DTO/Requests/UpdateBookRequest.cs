@@ -14,5 +14,6 @@ public class UpdateBookRequest
     public int? Pages { get; set; }
     public DateOnly? StartedReading { get; set; }
     public DateOnly? EndedReading { get; set; }
-    public int? ReleaseYear { get; set; }
+    public int ReleaseYear { get; set; }
+    public string? Hex { get; set; }
 } 

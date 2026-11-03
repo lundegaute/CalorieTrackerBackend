@@ -4,6 +4,7 @@ using Books.Repository;
 using Books.DTO;
 using Books.Helper;
 using Books.DTO.Requests;
+using Books.Models;
 
 namespace Books.Services;
 
@@ -43,10 +44,16 @@ public class BookService(BookRepository bookRepository, AuthorRepository authorR
     public async Task<ApiResponse<string>> UpdateBook(int userID, UpdateBookRequest req)
     {
         var book = await _bookRepository.GetBookAsync(userID, req.BookId);
+        var series = new List<Book>();
         if (book is null)
             return ApiResponse<string>.NotFound(["Book not found"]);
 
-        var res = await _bookRepository.UpdateBookAsync(book, req);
+        if (!string.IsNullOrWhiteSpace(book.Series))
+        {
+            series = await _bookRepository.GetBooksInSeries(userID, book.Series);
+        }
+
+        var res = await _bookRepository.UpdateBookAsync(book, series, req);
         return res;
     }
 

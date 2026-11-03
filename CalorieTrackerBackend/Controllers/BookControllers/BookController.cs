@@ -52,6 +52,8 @@ public class BookController : ControllerBase
         var userID = User.GetUserId();
         var res = await _bookService.UpdateBook(userID, req);
 
+        if (res.StatusCode == 404)
+            return NotFound(res);
         return Ok(res);
     }
 
@@ -64,7 +66,7 @@ public class BookController : ControllerBase
         return Ok(books);
     }
 
-    [HttpPost("UpdateHex")]
+    [HttpPut("UpdateHex")]
     public async Task<ActionResult<ApiResponse<string>>> UpdateBookHexColor([FromBody] List<UpdateBookColorRequest> reqs)
     {
         var userID = User.GetUserId();

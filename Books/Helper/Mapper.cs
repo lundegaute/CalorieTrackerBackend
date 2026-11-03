@@ -16,7 +16,7 @@ public static class Mapper
             Title = book.Title,
             Author = new AuthorDTO
             {
-                AuthorId = book.Author.Id,
+                AuthorId = book.Author?.Id ?? 1,
                 FirstName = book.Author?.FirstName ?? "Unknown",
                 LastName = book.Author?.LastName ?? "Unknown",
                 Birth = book.Author?.Birth ?? null,
@@ -25,7 +25,7 @@ public static class Mapper
             },
             Genre = new GenreDTO
             {
-                GenreId = book.Genre.Id,
+                GenreId = book.Genre?.Id ?? 6, // 6 is Unknown genre in the db
                 Name = book.Genre?.Name ?? "Unknown",
             },
             Series = book.Series,
