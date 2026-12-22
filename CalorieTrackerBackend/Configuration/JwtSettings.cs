@@ -3,9 +3,9 @@ namespace CalorieTracker.Configuration
 {
     public class JwtSettings
     {
-        public string SecretKey { get; set; }
-        public string Issuer { get; set; }
-        public string Audience { get; set; }
+        public required string SecretKey { get; set; }
+        public required string Issuer { get; set; }
+        public required string Audience { get; set; }
         public int ExpireMinutes { get; set; }
         
     }

@@ -8,7 +8,7 @@ namespace CalorieTracker.DTO
         [Required]
         [MinLength(2)]
         [MaxLength(50)]
-        public string Name { get; set; }
+        public required string Name { get; set; }
     }
     public class UpdateMealPlanDTO
     {
@@ -18,7 +18,7 @@ namespace CalorieTracker.DTO
         [Required]
         [MinLength(2)]
         [MaxLength(50)]
-        public string Name { get; set; }
+        public required string Name { get; set; }
     }
     public class ResponseMealPlanDTO
     {
