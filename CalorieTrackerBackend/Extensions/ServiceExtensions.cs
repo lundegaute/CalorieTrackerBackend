@@ -27,6 +27,8 @@ public static class ServiceExtensions
         services.AddScoped<GenreService>();
 
 #endif
+        // WorkoutTracker Section
+        //services.AddScoped<>()
 
         return services;
     }

@@ -39,6 +39,7 @@
 	<ItemGroup>
 		<ProjectReference Include="..\Books\Books.csproj" Condition="Exists('..\Books\Books.csproj')" />
 		<ProjectReference Include="..\Shared\Shared.csproj" Condition="Exists('..\Shared\Shared.csproj')" />
+		<ProjectReference Include="..\WorkoutTracker\WorkoutTracker.csproj" />
 	</ItemGroup>
 
 	<ItemGroup Condition="!Exists('..\Books\Books.csproj')">
