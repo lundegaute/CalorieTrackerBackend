@@ -32,6 +32,7 @@ public class BookRepository(BooksDataContext context)
         var books = await _context.Books
             .Include(x => x.Author)
             .Include(x => x.Genre)
+            .Where(x => x.UserId == userID)
             .ToListAsync();
         return books;
     }
@@ -46,9 +47,8 @@ public class BookRepository(BooksDataContext context)
     public async Task<bool> AddBookAsync(Book book)
     {
         _context.Books.Add(book);
-        var changes = DatabaseTracker.Count<Book>(EntityState.Added, _context);
-        await _context.SaveChangesAsync();
-        return changes == 1;
+        var changes = await _context.SaveChangesAsync();
+        return changes > 0;
     }
 
     public async Task<ApiResponse<string>> UpdateBookAsync(Book book, List<Book> series, UpdateBookRequest req)
