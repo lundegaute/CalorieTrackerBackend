@@ -1,24 +1,44 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using WorkoutTracker.DataContext;
 using WorkoutTracker.DTO;
+using Shared.ServiceResult;
+using Shared.DTO;
+using WorkoutTracker.Interfaces;
 
 namespace WorkoutTracker.Services;
 
-public class ExerciseService(WorkoutDataContext context)
+public class ExerciseService(WorkoutDataContext context) : IExerciseService
 {
 
-    public async Task<List<ExerciseDto>> GetAllExercises()
+    public async Task<ServiceResult<List<ExerciseDto>>> GetAllExercises()
     {
-        var exercises = await context.Exercises.ToListAsync();
+        var res = await context
+            .Exercises
+            .Select(exe => new ExerciseDto
+            {
+                Id = exe.Id,
+                Name = exe.Name,
+                MuscleGroup = exe.MuscleGroup,
+            }).ToListAsync();
 
-        var res = exercises.Select(exe => new ExerciseDto
-        {
-            Id = exe.Id,
-            Name = exe.Name,
-            MuscleGroup = exe.MuscleGroup,
-        }).ToList();
+        return ServiceResult<List<ExerciseDto>>.Success(res);
+    }
+    public async Task<ServiceResult<ExerciseDto>> GetExerciseById(int id)
+    {
+        var res = await context.Exercises
+            .Where(e => e.Id == id)
+            .Select(e => new ExerciseDto
+            {
+                Id = e.Id,
+                Name = e.Name,
+                MuscleGroup = e.MuscleGroup,
+            }).FirstOrDefaultAsync();
 
-        return res;
+        if ( res is null)
+            return ServiceResult<ExerciseDto>.NotFound($"Exercise not found with ID: {id}");
+
+
+        return ServiceResult<ExerciseDto>.Success(res);
     }
 
 }

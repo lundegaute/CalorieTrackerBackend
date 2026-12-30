@@ -1,7 +1,4 @@
 ﻿
-
-using static System.Runtime.InteropServices.JavaScript.JSType;
-
 namespace Shared.DTO;
 
 public class ApiResponse<T>
