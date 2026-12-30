@@ -1,15 +1,18 @@
-﻿namespace WorkoutTracker.Models;
+﻿using System.Text.Json.Serialization;
 
+namespace WorkoutTracker.Models;
+
+[JsonConverter(typeof(JsonStringEnumConverter<MuscleGroup>))]
 public enum MuscleGroup
 {
-    Shoulder,
+    Shoulders = 1,
     Chest,
     Back,
-    Bicep,
-    Tricep,
+    Biceps,
+    Triceps,
     Abs,
     Glutes,
     Quadriceps,
-    Hamstring,
-    Calf
+    Hamstrings,
+    Calves
 }

@@ -1,4 +1,5 @@
 using CalorieTracker.Services;
+using WorkoutTracker.Services;
 #if HAS_BOOKS
 using Books.Services;
 #endif
@@ -28,7 +29,7 @@ public static class ServiceExtensions
 
 #endif
         // WorkoutTracker Section
-        //services.AddScoped<>()
+        services.AddScoped<ExerciseService>();
 
         return services;
     }

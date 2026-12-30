@@ -25,17 +25,15 @@
 	</ItemGroup>
 	
   <ItemGroup>
-    <Folder Include="DataContext\" />
-    <Folder Include="DTO\" />
-    <Folder Include="Services\" />
-  </ItemGroup>
-	
-  <ItemGroup>
     <EditorConfigFiles Remove="C:\Users\ipbglu\source\repos\PrivateProjects\CalorieTrackerSolution\WorkoutTracker\.editorconfig" />
   </ItemGroup>
 	
   <ItemGroup>
     <None Include="C:\Users\ipbglu\source\repos\PrivateProjects\CalorieTrackerSolution\WorkoutTracker\.editorconfig" />
+  </ItemGroup>
+	
+  <ItemGroup>
+    <Folder Include="Mapper\Exercise\" />
   </ItemGroup>
 
 </Project>

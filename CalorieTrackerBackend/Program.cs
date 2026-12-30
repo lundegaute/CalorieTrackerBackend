@@ -3,6 +3,7 @@ using Books.DataContext;
 using Books.DataContext.Seed;
 
 #endif
+using WorkoutTracker.DataContext;
 using CalorieTracker.Configuration;
 using CalorieTracker.Data;
 using CalorieTracker.Middleware;
@@ -26,6 +27,7 @@ var connectionString =
     builder.Configuration.GetConnectionString("CalorieTrackerConnection") ??
     throw new InvalidOperationException("CalorieTracker Connection string not found.");
 builder.Services.AddDbContext<DataContext>(options => options.UseMySql(connectionString, serverVersion));
+builder.Services.AddDbContext<WorkoutDataContext>(options => options.UseMySql(connectionString, serverVersion));
 
 #if HAS_BOOKS
 var booksConnectionString =
