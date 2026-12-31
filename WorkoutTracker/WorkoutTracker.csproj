@@ -6,6 +6,12 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <Compile Remove="Mapper\**" />
+    <EmbeddedResource Remove="Mapper\**" />
+    <None Remove="Mapper\**" />
+  </ItemGroup>
+
 
 	<ItemGroup>
 		<!-- Security overrides: remove when the parent packages use fixed versions -->
@@ -30,10 +36,6 @@
 	
   <ItemGroup>
     <None Include="C:\Users\ipbglu\source\repos\PrivateProjects\CalorieTrackerSolution\WorkoutTracker\.editorconfig" />
-  </ItemGroup>
-	
-  <ItemGroup>
-    <Folder Include="Mapper\Exercise\" />
   </ItemGroup>
 
 </Project>
