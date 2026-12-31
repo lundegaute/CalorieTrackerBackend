@@ -1,8 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using Shared.ServiceResult;
 using WorkoutTracker.DataContext;
 using WorkoutTracker.DTO;
-using Shared.ServiceResult;
-using Shared.DTO;
 using WorkoutTracker.Interfaces;
 
 namespace WorkoutTracker.Services;
