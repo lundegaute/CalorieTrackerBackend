@@ -1,9 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿namespace WorkoutTracker.DTO.Requests;
 
-namespace WorkoutTracker.DTO.Requests;
-
-internal class WorkoutExerciseRequest
+public class WorkoutExerciseRequest
 {
+    public int ExerciseId { get; set; }
+    public int Sets { get; set; }
+    public int Reps { get; set; }
+    public double Weight { get; set; }
 }

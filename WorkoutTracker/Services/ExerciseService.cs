@@ -3,6 +3,7 @@ using Shared.ServiceResult;
 using WorkoutTracker.DataContext;
 using WorkoutTracker.DTO;
 using WorkoutTracker.Interfaces;
+using WorkoutTracker.Models;
 
 namespace WorkoutTracker.Services;
 
@@ -38,6 +39,30 @@ public class ExerciseService(WorkoutDataContext context) : IExerciseService
 
 
         return ServiceResult<ExerciseDto>.Success(res);
+    }
+
+    public async Task<ServiceResult<ExerciseRequest>> CreateExercise(ExerciseDto exerciseDto)
+    {
+        var exercise = new Exercise
+        {
+            Name = exerciseDto.Name,
+            MuscleGroup = exerciseDto.MuscleGroup,
+        };
+        context.Exercises.Add(exercise);
+        await context.SaveChangesAsync();
+        exerciseDto.Id = exercise.Id;
+        return ServiceResult<ExerciseDto>.Success(exerciseDto);
+    }
+
+    public async Task<ServiceResult<ExerciseDto>> UpdateExercise(int id, ExerciseDto exerciseDto)
+    {
+        var exercise = await context.Exercises.FindAsync(id);
+        if (exercise is null)
+            return ServiceResult<ExerciseDto>.NotFound($"Exercise not found with ID: {id}");
+        exercise.Name = exerciseDto.Name;
+        exercise.MuscleGroup = exerciseDto.MuscleGroup;
+        await context.SaveChangesAsync();
+        return ServiceResult<ExerciseDto>.Success(exerciseDto);
     }
 
 }
