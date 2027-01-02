@@ -2,6 +2,7 @@
 using Shared.ServiceResult;
 using WorkoutTracker.DataContext;
 using WorkoutTracker.DTO;
+using WorkoutTracker.DTO.Requests;
 using WorkoutTracker.Interfaces;
 using WorkoutTracker.Models;
 
@@ -41,27 +42,38 @@ public class ExerciseService(WorkoutDataContext context) : IExerciseService
         return ServiceResult<ExerciseDto>.Success(res);
     }
 
-    public async Task<ServiceResult<ExerciseRequest>> CreateExercise(ExerciseDto exerciseDto)
+    public async Task<ServiceResult<ExerciseDto>> CreateExercise(AddExerciseRequest req)
     {
         var exercise = new Exercise
         {
-            Name = exerciseDto.Name,
-            MuscleGroup = exerciseDto.MuscleGroup,
+            Name = req.Name,
+            MuscleGroup = req.MuscleGroup,
         };
         context.Exercises.Add(exercise);
         await context.SaveChangesAsync();
-        exerciseDto.Id = exercise.Id;
+        var exerciseDto = new ExerciseDto
+        {
+            Id = exercise.Id,
+            Name = exercise.Name,
+            MuscleGroup = exercise.MuscleGroup,
+        };
         return ServiceResult<ExerciseDto>.Success(exerciseDto);
     }
 
-    public async Task<ServiceResult<ExerciseDto>> UpdateExercise(int id, ExerciseDto exerciseDto)
+    public async Task<ServiceResult<ExerciseDto>> UpdateExercise(int id, UpdateExerciseRequest req)
     {
         var exercise = await context.Exercises.FindAsync(id);
         if (exercise is null)
             return ServiceResult<ExerciseDto>.NotFound($"Exercise not found with ID: {id}");
-        exercise.Name = exerciseDto.Name;
-        exercise.MuscleGroup = exerciseDto.MuscleGroup;
+        exercise.Name = req.Name;
+        exercise.MuscleGroup = req.MuscleGroup;
         await context.SaveChangesAsync();
+        var exerciseDto = new ExerciseDto
+        {
+            Id = exercise.Id,
+            Name = exercise.Name,
+            MuscleGroup = exercise.MuscleGroup,
+        };
         return ServiceResult<ExerciseDto>.Success(exerciseDto);
     }
 
